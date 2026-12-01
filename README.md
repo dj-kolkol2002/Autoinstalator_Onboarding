@@ -18,24 +18,25 @@ The application provides a guided graphical workflow for IT technicians. It perf
 
 ## Table of Contents
 
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Workflow](#workflow)
-- [Requirements](#requirements)
-- [Quick Start](#quick-start)
-- [Operator Guide](#operator-guide)
-- [Active Directory](#active-directory)
-- [Application Catalog](#application-catalog)
-- [Architecture](#architecture)
-- [Build and Publish](#build-and-publish)
-- [Logs and Exit Codes](#logs-and-exit-codes)
-- [Security](#security)
-- [Troubleshooting](#troubleshooting)
-- [Project Structure](#project-structure)
-- [Current Limitations](#current-limitations)
-- [Recommended Production Improvements](#recommended-production-improvements)
+- [Features](#-features)
+- [Screenshots](#-screenshots)
+- [Workflow](#-workflow)
+- [Requirements](#-requirements)
+- [Quick Start](#-quick-start)
+- [Operator Guide](#-operator-guide)
+- [Active Directory](#-active-directory)
+- [Application Catalog](#-application-catalog)
+- [Architecture](#-architecture)
+- [Build and Publish](#-build-and-publish)
+- [Logs and Exit Codes](#-logs-and-exit-codes)
+- [Security](#-security)
+- [Troubleshooting](#-troubleshooting)
+- [Project Structure](#-project-structure)
+- [Current Limitations](#-current-limitations)
+- [Recommended Production Improvements](#-recommended-production-improvements)
+- [License and Distribution](#-license-and-distribution)
 
-## Features
+## ✨ Features
 
 - **Windows 11 preflight check** for:
   - administrator privileges;
@@ -61,7 +62,7 @@ The application provides a guided graphical workflow for IT technicians. It perf
 - **Self-contained Windows x64 build**, so the target machine does not need a separate .NET runtime installation.
 - **English user interface** and execution messages.
 
-## Screenshots
+## 📷 Screenshots
 
 ### System preflight
 
@@ -103,7 +104,7 @@ The Plan tab summarizes package installation, the target host name, and the doma
   </a>
 </p>
 
-## Workflow
+## 🔄 Workflow
 
 Onboarding Manager executes operations in this order:
 
@@ -121,7 +122,7 @@ Onboarding Manager executes operations in this order:
 
 The application does not automatically restart the workstation. The technician remains in control of the restart.
 
-## Requirements
+## 📋 Requirements
 
 ### Target workstation
 
@@ -142,7 +143,7 @@ The application does not automatically restart the workstation. The technician r
 
 Do not use a Domain Admin account for routine onboarding. Delegate only the permissions required for the workstation OU.
 
-## Quick Start
+## 🚀 Quick Start
 
 ### Use the prepared package
 
@@ -177,7 +178,7 @@ Before testing:
    nltest /dsgetdc:corp.example.com
    ```
 
-## Operator Guide
+## 🧰 Operator Guide
 
 ### 1. System
 
@@ -237,7 +238,7 @@ Select **Show plan**. Review:
 
 The Logs tab shows output collected during the current session. The persistent log file path is displayed above the log viewer.
 
-## Active Directory
+## 🏢 Active Directory
 
 ### Domain fields
 
@@ -273,7 +274,7 @@ The application starts Windows PowerShell without a user profile and executes `A
 
 The join operation does not use the `-Restart` switch. On success, the application reports that a restart is required.
 
-## Application Catalog
+## 📦 Application Catalog
 
 The catalog is located at:
 
@@ -329,7 +330,7 @@ choco install <package-id> --yes --no-progress
 
 Onboarding Manager does not bootstrap Chocolatey automatically. Install and approve Chocolatey separately before selecting this provider.
 
-## Architecture
+## 🧭 Architecture
 
 | Component | Responsibility |
 | --- | --- |
@@ -353,7 +354,7 @@ The current application requests administrator privileges through its Windows ma
 
 This means the complete WPF process runs elevated after UAC approval. A future production version should separate the standard-user UI from a small privileged worker.
 
-## Build and Publish
+## 🔨 Build and Publish
 
 ### Development requirements
 
@@ -390,7 +391,7 @@ Compress-Archive `
   -Force
 ```
 
-## Logs and Exit Codes
+## 📊 Logs and Exit Codes
 
 Logs are written to:
 
@@ -408,7 +409,7 @@ The application:
 
 Cancelling onboarding terminates the active child process tree.
 
-## Security
+## 🔐 Security
 
 - The application must be run only from a trusted, access-controlled directory.
 - The current EXE is not code-signed.
@@ -421,7 +422,7 @@ Cancelling onboarding terminates the active child process tree.
 - Use a delegated AD join account rather than Domain Admin.
 - Review every package license before organizational deployment.
 
-## Troubleshooting
+## 🩺 Troubleshooting
 
 ### WinGet is reported as unavailable
 
@@ -474,7 +475,7 @@ Verify:
 
 Clear **Join this computer to Active Directory**. Leave the domain fields empty. The application can then install packages and optionally rename the local workstation.
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 .
@@ -502,7 +503,7 @@ Clear **Join this computer to Active Directory**. Leave the domain fields empty.
 │       └── app.manifest
 ```
 
-## Current Limitations
+## 🚧 Current Limitations
 
 - Windows x64 is the only published runtime in this repository.
 - The complete UI process runs elevated.
@@ -516,7 +517,7 @@ Clear **Join this computer to Active Directory**. Leave the domain fields empty.
 - There are no automated integration tests against a real AD lab.
 - The binary is not code-signed.
 
-## Recommended Production Improvements
+## 🎯 Recommended Production Improvements
 
 - Split the standard-user WPF UI and privileged worker process.
 - Sign the executable with an organizational code-signing certificate.
@@ -530,6 +531,6 @@ Clear **Join this computer to Active Directory**. Leave the domain fields empty.
 - Export a machine-readable JSON result in addition to the text log.
 - Add configuration signing and catalog schema validation.
 
-## License and Distribution
+## 📄 License and Distribution
 
 No license file is currently included. Before distributing the project outside its owner or organization, add an explicit software license and review the redistribution terms of every catalog application.
